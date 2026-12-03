@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ars408-decoder"
+version = "0.1.0"
+description = "Decoder for Continental ARS408 (and compatible) automotive radar CAN messages, with a live monitor for any python-can adapter"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mael Donnard" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["radar", "ars408", "continental", "can-bus", "python-can", "automotive"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+monitor = ["python-can>=4.0"]
+usbcan2 = ["python-can>=4.0", "usbcan2-macos[python-can] @ git+https://github.com/maeldd/usbcan2-macos"]
+test = ["pytest"]
+
+[project.scripts]
+ars408-monitor = "ars408.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/maeldd/ars408-decoder"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ars408"]
